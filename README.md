@@ -5,7 +5,6 @@
 [![Certification](https://img.shields.io/badge/Certification-Security%2B-success)](#)
 [![Language](https://img.shields.io/badge/Language-English/Russian-darkblue)](#)
 
-
 Collection of SOC investigation reports and cybersecurity incident analyses.  
 Each report is sanitized for public sharing and demonstrates hands-on triage, analysis, and containment recommendations.  
 Tools used: **QRadar, Splunk, Suricata, VirusTotal, MITRE ATT&CK**.
@@ -29,9 +28,10 @@ Each case demonstrates triage, analysis, and containment recommendations followi
 
 ## 📁 Incident Examples
 
+### SIEM Cases (QRadar / Splunk / Suricata)
+
 <table>
-<tr><th colspan="5" align="left">SIEM Cases (QRadar / Splunk / Suricata)</th></tr>
-<tr><th>Incident</th><th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Preview&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th>Case</th><th>Description</th><th>MITRE ATT&amp;CK</th></tr>
+<tr><th width="86">Incident</th><th width="154">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Preview&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th width="154">Case</th><th width="278">Description</th><th width="148">MITRE ATT&amp;CK</th></tr>
 <tr><td align="center">1</td><td align="center"><a href="ColdFusion-Reconnaissance.pdf"><img src="images/siem-01-coldfusion.svg" width="110" alt="ColdFusion Reconnaissance"></a></td><td><a href="ColdFusion-Reconnaissance.pdf">ColdFusion Reconnaissance</a></td><td>Probing <code>/CFIDE/componentutils/</code> — ColdFusion reconnaissance (404s observed)</td><td><b>T1595.002</b> (Active Scanning)</td></tr>
 <tr><td align="center">2</td><td align="center"><a href="Reflected-XSS.pdf"><img src="images/siem-02-reflected-xss.svg" width="110" alt="Reflected XSS (SearchPHP)"></a></td><td><a href="Reflected-XSS.pdf">Reflected XSS (SearchPHP)</a></td><td>Automated reflected XSS probes via <code>searchdata</code> parameter</td><td><b>T1059.007</b> (Script) / <b>T1595</b> (Recon)</td></tr>
 <tr><td align="center">3</td><td align="center"><a href="CGI-Bin-Shell-Execution-Attempt.pdf"><img src="images/siem-03-cgi-bin-shell.svg" width="110" alt="CGI-Bin Shell Execution Attempt"></a></td><td><a href="CGI-Bin-Shell-Execution-Attempt.pdf">CGI-Bin Shell Execution Attempt</a></td><td>Attempted path traversal to execute <code>/bin/sh</code> via <code>/cgi-bin/</code> (double-encoded payloads observed)</td><td><b>T1190</b> (Exploit Public-Facing Application), <b>T1059.004</b> (Unix Shell)</td></tr>
@@ -41,8 +41,12 @@ Each case demonstrates triage, analysis, and containment recommendations followi
 <tr><td align="center">7</td><td align="center"><a href="php-rce-directory-traversal.pdf"><img src="images/siem-07-php-rce.svg" width="110" alt="PHP RCE & Directory Traversal Attempt"></a></td><td><a href="php-rce-directory-traversal.pdf">PHP RCE & Directory Traversal Attempt</a></td><td>Dual attack combining PHP config abuse (<code>allow_url_include=1</code>, <code>auto_prepend_file=php://input</code>) and directory traversal via <code>/index.php?lang=../../</code>. Both attempts blocked (HTTP 403).</td><td>T1190 (Exploit Public-Facing Application), T1006 (Path Traversal), T1059.004 (Unix Shell)</td></tr>
 <tr><td align="center">8</td><td align="center"><a href="Multi-stage-SQLi-XSS-Analysis.pdf"><img src="images/siem-08-multistage.svg" width="110" alt="Multi-stage Campaign: SQLi & XSS"></a></td><td><a href="Multi-stage-SQLi-XSS-Analysis.pdf">Multi-stage Campaign: SQLi & XSS</a></td><td><b>Advanced Analysis:</b> Detected WAF bypass via <b>PCRE limit exhaustion</b>. Correlation of morning SQLi probes with afternoon XSS exploitation. Identified critical <b>"Detection Only"</b> WAF misconfiguration (HTTP 200 response for malicious payloads).</td><td><b>T1190</b> (Exploit), <b>T1059.007</b> (Script),<b>T1595</b> (Active Scanning)</td></tr>
 <tr><td align="center">9</td><td align="center"><a href="Web_Shell_Deployment_via_PEAR_Injection.pdf"><img src="images/siem-09-webshell-pear.svg" width="110" alt="Web Shell Deployment via PEAR Injection (RedTail Botnet)"></a></td><td><a href="Web_Shell_Deployment_via_PEAR_Injection.pdf">Web Shell Deployment via PEAR Injection (RedTail Botnet)</a></td><td><b>Critical Compromise:</b> Chained PHP-CGI injection with PEAR (<code>pearcmd</code>) arbitrary file write. Confirmed web shell deployment (<code>/tmp/index1.php</code>) and sub-second verification (<b>HTTP 200 OK</b>). Attributed to automated RedTail cryptomining botnet.</td><td><b>T1190</b> (Exploit), <b>T1505.003</b> (Web Shell), <b>T1105</b> (Tool Transfer), <b>T1059.004</b> (Unix Shell)</td></tr>
-<tr><th colspan="5" align="left">EDR Cases (CrowdStrike Falcon)</th></tr>
-<tr><th>Incident</th><th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Preview&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th>Case</th><th>Description</th><th>MITRE ATT&amp;CK</th></tr>
+</table>
+
+### EDR Cases (CrowdStrike Falcon)
+
+<table>
+<tr><th width="86">Incident</th><th width="154">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Preview&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th width="154">Case</th><th width="278">Description</th><th width="148">MITRE ATT&amp;CK</th></tr>
 <tr><td align="center">1</td><td align="center"><a href="CrowdStrike_PowerShell_ProcessInjection.pdf"><img src="images/edr-01-process-injection.svg" width="110" alt="PowerShell Process Injection"></a></td><td><a href="CrowdStrike_PowerShell_ProcessInjection.pdf">PowerShell Process Injection</a></td><td>Exploitation via PowerShell ExecutionPolicy Bypass → download Start-Hollow.ps1 → process hollowing; EDR blocked and quarantined.</td><td>T1055 (Process Injection), T1059.001 (PowerShell), T1105 (Ingress Tool Transfer)</td></tr>
 <tr><td align="center">2</td><td align="center"><a href="./Double-Extension_Dropper_via_Firefox—PowerShell_Bypass.pdf"><img src="images/edr-02-double-extension.svg" width="110" alt="Double-Extension Dropper via Firefox-PowerShell Bypass"></a></td><td><a href="./Double-Extension_Dropper_via_Firefox—PowerShell_Bypass.pdf">Double-Extension Dropper via Firefox-PowerShell Bypass</a></td><td>Masqueraded <code>.pdf.exe</code> delivered via Firefox → PowerShell <code>-ExecutionPolicy Bypass</code>; EDR blocked and quarantined.</td><td>T1036 (Masquerading), T1059.001 (PowerShell), T1105 (Ingress Tool Transfer)</td></tr>
 <tr><td align="center">3</td><td align="center"><a href="./PowerShell_ExecutionPolicy_Bypass_on_Server.pdf"><img src="images/edr-03-executionpolicy.svg" width="110" alt="PowerShell ExecutionPolicy Bypass on Server"></a></td><td><a href="./PowerShell_ExecutionPolicy_Bypass_on_Server.pdf">PowerShell ExecutionPolicy Bypass on Server</a></td><td>Unsigned PowerShell script executed under Administrator via remote interactive session; blocked and quarantined.</td><td>T1059.001 (PowerShell), T1562.001 (Execution Policy Tampering)</td></tr>
@@ -60,7 +64,6 @@ Each case demonstrates triage, analysis, and containment recommendations followi
 **Alexander Isoev (PurePootato)**  
 Security Operations Center Analyst  
 [🔗LinkedIn](https://www.linkedin.com/in/alexanderisoev/) | [GitHub](https://github.com/PurePootato)
-
 
 **Note:** Reports are sanitized for public sharing. Internal links, hostnames, and exact host IPs were redacted.
 
